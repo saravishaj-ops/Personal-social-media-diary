@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Magic Profile</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ---------------- THEME VARIABLES ---------------- */
+        :root {
+            --bg: #0a0a14;
+            --card: #141426;
+            --text: #e6e6ff;
+            --accent: #b38bff;
+            --accent2: #ffd98a;
+        }
+
+        /* Pink Aesthetic */
+        .theme-pink {
+            --bg: #ffe6f2;
+            --card: #ffcce6;
+            --text: #4a0033;
+            --accent: #ff66b3;
+            --accent2: #ff99cc;
+        }
+
+        /* Yellow Sun Aesthetic */
+        .theme-sun {
+            --bg: #fff7d9;
+            --card: #ffeb99;
+            --text: #4d3900;
+            --accent: #ffb300;
+            --accent2: #ffcc33;
+        }
+
+        /* Ferrari F1 Aesthetic */
+        .theme-ferrari {
+            --bg: #1a0000;
+            --card: #330000;
+            --text: #ffdddd;
+            --accent: #ff0000;
+            --accent2: #ffcc00;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: 0.4s ease;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: url('https://i.imgur.com/7V4H0C7.png');
+            opacity: 0.4;
+            pointer-events: none;
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-200px); }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            padding: 15px;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(6px);
+            z-index: 50;
+        }
+
+        nav a {
+            color: var(--accent2);
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        header h1 {
+            font-size: 40px;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+
+        section {
+            background: var(--card);
+            margin: 20px auto;
+            width: 85%;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: var(--accent2);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        /* ---------------- SETTINGS PANEL ---------------- */
+        .settings-panel {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: var(--card);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .settings-panel select {
+            padding: 8px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #000;
+        }
+    </style>
+</head>
+
+<body class="theme-aladdin">
+    <div class="stars"></div>
+
+    <nav>
+        <a href="#songs"><i class="fa-solid fa-music"></i> Songs</a>
+        <a href="#playlist"><i class="fa-solid fa-star"></i> Playlist</a>
+        <a href="#photos"><i class="fa-solid fa-moon"></i> Photos</a>
+        <a href="#mood"><i class="fa-solid fa-border-all"></i> Moodboard</a>
+    </nav>
+
+    <header>
+        <h1>✨ Desert Moon Profile ✨</h1>
+        <p>Choose your aesthetic in the settings panel below.</p>
+    </header>
+
+    <section id="songs">
+        <h2>🎧 Favorite Songs of the Week</h2>
+        <ul>
+            <li>• Song Title – Artist</li>
+            <li>• Song Title – Artist</li>
+            <li>• Song Title – Artist</li>
+        </ul>
+    </section>
+
+    <section id="playlist">
+        <h2>⭐ My Playlist</h2>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/yourplaylistid" width="100%" height="152"></iframe>
+    </section>
+
+    <section id="photos">
+        <h2>🌙 My Photos</h2>
+        <div class="gallery">
+            <img src="https://i.imgur.com/8s7XQpR.jpeg" />
+            <img src="https://i.imgur.com/UJYf5lL.jpeg" />
+            <img src="https://i.imgur.com/zY9wK9M.jpeg" />
+        </div>
+    </section>
+
+    <section id="mood">
+        <h2>🕌 Moodboard</h2>
+        <div class="gallery">
+            <img src="https://i.imgur.com/kHN4y8N.jpeg" />
+            <img src="https://i.imgur.com/8g5EMzl.jpeg" />
+            <img src="https://i.imgur.com/Uz8o5PI.jpeg" />
+            <img src="https://i.imgur.com/wvVJicB.jpeg" />
+        </div>
+    </section>
+
+    <!-- SETTINGS PANEL -->
+    <div class="settings-panel">
+        <label style="font-size: 14px;">Theme:</label><br>
+        <select id="themeSelect">
+            <option value="default">Aladdin Dark</option>
+            <option value="pink">Pink Girly</option>
+            <option value="sun">Yellow Sun</option>
+            <option value="ferrari">Ferrari F1</option>
+        </select>
+    </div>
+
+    <script>
+        const select = document.getElementById("themeSelect");
+        const body = document.body;
+
+        select.addEventListener("change", () => {
+            body.classList.remove("theme-pink", "theme-sun", "theme-ferrari");
+            if (select.value === "pink") body.classList.add("theme-pink");
+            if (select.value === "sun") body.classList.add("theme-sun");
+            if (select.value === "ferrari") body.classList.add("theme-ferrari");
+        });
+    </script>
+</body>
+</html>
+
